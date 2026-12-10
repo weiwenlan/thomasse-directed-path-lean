@@ -1,0 +1,27 @@
+name = "ThomasseDirectedPath"
+version = "0.1.0"
+defaultTargets = ["Papers_arxiv_2612_09406", "Challenge", "Solution"]
+platformIndependent = true
+
+# Proof-side library only. `Challenge.lean` imports Mathlib alone.
+[[require]]
+name = "PaperLib"
+git = "https://github.com/google-deepmind/formal-papers"
+rev = "73c76b4ba5589d4214cc55baeacc7d3984d29c86"
+
+# The formalization vendored from google-deepmind/formal-papers-2026 (PR #35).
+[[lean_lib]]
+name = "Papers_arxiv_2612_09406"
+roots = []
+globs = ["Papers.arxiv_2612_09406.+"]
+# Options of the formal-papers-2026 development. `Challenge` and `Solution` use Lean's
+# defaults, as Palomar compiles the Challenge without this Lake configuration.
+leanOptions = { pp.unicode.fun = true, autoImplicit = false, relaxedAutoImplicit = false, maxSynthPendingDepth = 3, weak.linter.flexible = true, weak.linter.mathlibStandardSet = true, weak.linter.sorryStatement = true, weak.linter.structurePropField = true, weak.linter.style.header = false, weak.linter.style.longFile = 1500, weak.linter.style.longFileDefValue = 1500 }
+
+[[lean_lib]]
+name = "Challenge"
+roots = ["Challenge"]
+
+[[lean_lib]]
+name = "Solution"
+roots = ["Solution"]

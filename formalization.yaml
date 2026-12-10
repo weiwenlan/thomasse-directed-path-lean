@@ -1,0 +1,134 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "thomasse-directed-path-lean"
+  description: >-
+    A Lean 4 formalization of Jake Brukhman's preprint "An elementary proof of
+    Thomassé's directed path conjecture" (arXiv:2612.09406v1): every finite
+    nonempty oriented graph of minimum outdegree at least d contains a
+    directed path of length at least 2d (on at least 2d + 1 vertices), and in
+    fact one of length exactly 2d. The bound is shown to be best possible by
+    the rotational tournament on 2d + 1 vertices, which is regular of
+    outdegree d and has no directed path of length 2d + 1. The whole argument
+    of the paper is formalized; the statement is restated with Mathlib-only
+    definitions in Challenge.lean.
+  authors:
+    - "WEIWENLAN"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "WEIWENLAN"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C20", "05C38"]
+
+sources:
+  - title: "An elementary proof of Thomassé's directed path conjecture"
+    authors:
+      - "Jake Brukhman"
+    id: "arxiv:2612.09406v1"
+    type: "article"
+    location: "https://arxiv.org/abs/2612.09406v1"
+    relationship: "formalizes"
+    note: >-
+      The formalization follows the paper's argument (Lemma 2.1, Sections 3-7,
+      and the sharpness example of the introduction). It is a formalization
+      of the cited preprint, not original mathematics.
+    license: "CC-BY-4.0"
+    author_endorsement: "not-contacted"
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-papers-2026/pull/35"
+    relationship: "adapts"
+    note: >-
+      The same development, submitted by the same author as a pull request to
+      google-deepmind/formal-papers-2026 (branch formalize/arxiv-2612.09406,
+      commit 145d0d3ea83a8ec61721a0a6d8bdf310b5bd60b0). Its Papers/ modules
+      are vendored here unchanged; this repository adds the Mathlib-only
+      Challenge.lean and the bridging Solution.lean.
+  - id: "https://github.com/google-deepmind/formal-papers"
+    relationship: "builds-on"
+    note: >-
+      PaperLib (pinned at 73c76b4ba5589d4214cc55baeacc7d3984d29c86) supplies
+      the digraph vocabulary (Digraph.IsOriented, Digraph.IsDirectedPath,
+      Digraph.outDegree) used by the proof development; Solution.lean proves
+      that these agree with the definitions in Challenge.lean.
+
+status:
+  scope: >-
+    Theorem 1.1 is formalized in full by the paper's argument, with every
+    lemma, claim and step it uses, together with its exact-length form and
+    the sharpness example (rotational tournament). The historical survey in
+    the introduction is not formalized. The paper assumes d >= 1; the
+    Challenge statement also covers the trivial case d = 0.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["claude-opus-5.5"]
+      framework: "GitHub Copilot CLI"
+      tool_setup: >-
+        AI-generated formalization. A GitHub Copilot CLI agent session running
+        Claude Opus 5.5 (model id claude-opus-5.5) wrote the Lean statements
+        and proofs, the Challenge/Solution bridge and this metadata, using
+        Lean 4, Lake and Mathlib tooling; the human author directed the work
+        and reviewed the resulting statements.
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "subscription-based"
+        hardware: "local machine"
+      prompting_notes: "n/a"
+  spend_usd: "subscription-based"
+  notes: >-
+    The proof development was produced by an AI agent from the arXiv preprint
+    and checked only by Lean; Comparator checks that Solution.lean proves the
+    Mathlib-only statements in Challenge.lean using the standard axioms.
+
+fidelity:
+  divergences: >-
+    No mathematical divergence is known. Representation choices: an oriented
+    graph is a Mathlib Digraph whose arcs are never reversed (this excludes
+    loops); a directed path is its nonempty duplicate-free list of vertices,
+    so "length at least 2d" reads 2 * d + 1 <= P.length; outdegree is the
+    cardinality of the out-neighbour set. The paper's hypothesis d >= 1 is
+    dropped because the case d = 0 is trivial. The sharpness example appears
+    in the paper's introduction as an explanation, not as a numbered result.
+    See README.md, section "Formalization notes".
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "none"
+  notes: >-
+    Not human-refereed. The Lean proof is machine-checked and sorry-free and
+    Comparator certifies the Challenge statements. The statements were
+    compared with the paper by the AI agent only; neither the paper nor the
+    formalization has had independent human expert review.
+
+alignment:
+  namespace: "Thomasse"
+  statements:
+    - source: "Theorem 1.1"
+      lean: "Thomasse.thomasse"
+      module: "Challenge"
+      status: "proved"
+      note: "Proved in Solution.lean from Papers.arxiv_2612_09406.thomasse."
+    - source: "Theorem 1.1, exact length 2d"
+      lean: "Thomasse.thomasse_length_eq"
+      module: "Challenge"
+      status: "proved"
+      note: "Proved from Papers.arxiv_2612_09406.thomasse_length_eq."
+    - source: "Introduction: sharpness (rotational tournament)"
+      lean: "Thomasse.thomasse_sharp"
+      module: "Challenge"
+      status: "proved"
+      note: "Witnessed by Papers.arxiv_2612_09406.rot on ZMod (2d + 1)."
+
+acknowledgements: >-
+  Jake Brukhman for the source paper (CC BY 4.0); the Mathlib community;
+  Google DeepMind's formal-papers PaperLib; the Lean FRO for Lean, Lake and
+  lake comparator.
