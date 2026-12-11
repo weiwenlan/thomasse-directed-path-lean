@@ -25,14 +25,18 @@ packaged as a standalone Lake project with a Mathlib-only statement file.
 | `Challenge.lean` | The statement to audit (about 90 lines, imports Mathlib only). |
 | `Solution.lean` | Repeats the Challenge definitions verbatim and proves the three theorems from the vendored development, via bridge lemmas identifying the Challenge definitions with PaperLib's. |
 | `Papers/arxiv_2612_09406/` | The full proof development (22 modules), vendored unchanged from formal-papers-2026 PR #35. |
+| `PaperLib/` | The 24 PaperLib modules the proof imports (the import closure of `PaperLib.Combinatorics.Digraph.DirectedPathCycle`), vendored byte-for-byte from [google-deepmind/formal-papers](https://github.com/google-deepmind/formal-papers) at `73c76b4ba5589d4214cc55baeacc7d3984d29c86` (Apache-2.0). |
 | `comparator.json` | The declarations `lake comparator` checks. |
 | `formalization.yaml` | Provenance, automation and review metadata (formalization.yaml v0.4). |
 | `scripts/` | Palomar template checks: `check-lean-sources.py`, `verify-comparator.sh`. |
 
 Dependencies: Lean `v4.36.0`, Mathlib `v4.36.0` (`fc4f59e577feb1a4956671bc04ac18aaaf8cd842`),
-and, for the proof only, PaperLib from
-[google-deepmind/formal-papers](https://github.com/google-deepmind/formal-papers) pinned at
-`73c76b4ba5589d4214cc55baeacc7d3984d29c86`.
+and, for the vendored PaperLib modules only,
+[Tau Ceti](https://github.com/TauCetiProject/TauCeti) `v4.36.0`
+(`d91980bdc255e6e50506be147ad9bcb88eb9fcc0`). These are the revisions formal-papers@73c76b4
+itself resolves. PaperLib is vendored rather than required because Palomar's verifier builds
+every Tau Ceti and CSLib module imported anywhere in a required repository from source; with
+the whole of formal-papers as a dependency, that build exceeded the verification deadline.
 
 ## Statement (`Challenge.lean`)
 

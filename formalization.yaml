@@ -50,10 +50,12 @@ related_formalizations:
   - id: "https://github.com/google-deepmind/formal-papers"
     relationship: "builds-on"
     note: >-
-      PaperLib (pinned at 73c76b4ba5589d4214cc55baeacc7d3984d29c86) supplies
-      the digraph vocabulary (Digraph.IsOriented, Digraph.IsDirectedPath,
-      Digraph.outDegree) used by the proof development; Solution.lean proves
-      that these agree with the definitions in Challenge.lean.
+      PaperLib supplies the digraph vocabulary (Digraph.IsOriented,
+      Digraph.IsDirectedPath, Digraph.outDegree) used by the proof
+      development; Solution.lean proves that these agree with the definitions
+      in Challenge.lean. The 24 PaperLib modules the proof imports are
+      vendored unchanged (Apache-2.0) from commit
+      73c76b4ba5589d4214cc55baeacc7d3984d29c86 under PaperLib/.
 
 status:
   scope: >-
